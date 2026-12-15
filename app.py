@@ -23,9 +23,17 @@ st.title("✉️ Gmail AI Cover Letter Generator")
 st.caption("Generate personalized cover letters and save them directly to Gmail.")
 
 # API credentials
-groq_api_key = os.getenv("GROQ_API_KEY")
-mcp_url = os.getenv("COMPOSIO_MCP_URL")
-composio_api_key = os.getenv("COMPOSIO_CONSUMER_KEY")
+groq_api_key = st.secrets.get(
+    "GROQ_API_KEY", os.getenv("GROQ_API_KEY")
+)
+
+mcp_url = st.secrets.get(
+    "COMPOSIO_MCP_URL", os.getenv("COMPOSIO_MCP_URL")
+)
+
+composio_api_key = st.secrets.get(
+    "COMPOSIO_CONSUMER_KEY", os.getenv("COMPOSIO_CONSUMER_KEY")
+)
 
 if not groq_api_key:
     st.error("Groq API key not found. Check your .env file.")
